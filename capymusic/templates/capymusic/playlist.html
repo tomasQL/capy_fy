@@ -1,0 +1,75 @@
+{% extends "capymusic/base.html" %}
+{% load static %}
+
+{% block title %}{{ data.name }} - CapyMusic{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+        <div class="md:flex">
+            <div class="md:flex-shrink-0">
+                <img class="h-48 w-full object-cover md:w-48" src="{{ data.images.0.url }}" alt="{{ data.name }}">
+            </div>
+            <div class="p-8">
+                <div class="uppercase tracking-wide text-sm text-indigo-500 font-semibold">Playlist</div>
+                <h1
+                    class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+                    {{ data.name }}
+                </h1>
+                <p class="mt-2 text-gray-500 dark:text-gray-300">
+                    {{ data.description }}
+                </p>
+                <div class="mt-4">
+                    <span class="text-gray-500 dark:text-gray-400">Created by: </span>
+                    <span class="font-medium text-gray-900 dark:text-white">{{ data.owner.display_name }}</span>
+                </div>
+                <div class="mt-2">
+                    <span class="text-gray-500 dark:text-gray-400">Followers: </span>
+                    <span class="font-medium text-gray-900 dark:text-white">{{ data.followers.total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-12">
+        <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Tracks</h2>
+        <div class="bg-white dark:bg-gray-800 shadow overflow-hidden sm:rounded-md">
+            <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+                {% for track in data.tracks.items %}
+                <li>
+                    <div class="px-4 py-4 flex items-center sm:px-6">
+                        <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div>
+                                <div class="flex text-sm">
+                                    <p class="font-medium text-indigo-600 dark:text-indigo-400 truncate">{{
+                                        track.track.name }}</p>
+                                    <p class="ml-1 flex-shrink-0 font-normal text-gray-500 dark:text-gray-400">
+                                        by {{ track.track.artists.0.name }}
+                                    </p>
+                                </div>
+                                <div class="mt-2 flex">
+                                    <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                        <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400"
+                                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ml-5 flex-shrink-0">
+                            <a href="{{ track.track.external_urls.spotify }}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:text-indigo-200 dark:bg-indigo-800 dark:hover:bg-indigo-700">
+                                Play on Spotify
+                            </a>
+                        </div>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
